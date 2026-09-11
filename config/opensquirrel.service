@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenSquirrel video receiver
+After=local-fs.target network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=root
+EnvironmentFile=-/etc/default/opensquirrel
+Environment=PYTHONPATH=/opt/opensquirrel/src
+ExecStart=/usr/bin/python3 -m opensquirrel
+Restart=always
+RestartSec=2
+TimeoutStopSec=8
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
