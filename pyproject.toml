@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opensquirrel"
+version = "0.1.0a1"
+description = "Simple video out for DJI goggles on Raspberry Pi"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+
+[project.scripts]
+opensquirrel = "opensquirrel.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
